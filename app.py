@@ -3,6 +3,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 import streamlit as st
 
+try:
+    import imageio_ffmpeg
+    FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    FFMPEG = "ffmpeg"
+
 st.set_page_config(page_title="تحويل الصوت", page_icon="🎙️", layout="centered")
 
 USER = "hamo"
@@ -86,7 +92,7 @@ def drop(rel):
 
 def to_wav(path, max_sec, sr):
     out = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-t", str(max_sec),
+    r = subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", path, "-t", str(max_sec),
                         "-ar", str(sr), "-ac", "1", out], capture_output=True, text=True)
     if r.returncode != 0 or os.path.getsize(out) < 1000:
         raise ValueError("bad audio")
