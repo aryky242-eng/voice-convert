@@ -5,7 +5,6 @@ import streamlit as st
 
 st.set_page_config(page_title="تحويل الصوت", page_icon="🎙️", layout="centered")
 
-MODEL_NAME = "voice_conversion_models/multilingual/vctk/freevc24"
 USER = "hamo"
 LIB = "/tmp/vc/lib"
 RES = LIB + "/results"
@@ -120,9 +119,9 @@ def run_job(jid):
         tgt16 = to_wav(f"{jdir}/target.wav", 30, 16000)
         with B.lock:
             if B.vc is None:
-                from TTS.api import TTS
-                B.vc = TTS(MODEL_NAME, gpu=False)
-            B.vc.voice_conversion_to_file(source_wav=src, target_wav=tgt16, file_path=out_path)
+                from ovc.convert import Converter
+                B.vc = Converter()
+            B.vc.convert(src, tgt16, out_path)
         push(out_path)
         save(status="done", finished=time.time())
     except Exception as e:
