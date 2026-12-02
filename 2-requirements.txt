@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.1
+torchaudio==2.4.1
+coqui-tts==0.27.5
+transformers<5
+numpy<2.0
+edge-tts
+huggingface_hub
+streamlit
