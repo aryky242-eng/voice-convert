@@ -5,5 +5,7 @@ coqui-tts==0.27.5
 transformers<5
 numpy<2.0
 edge-tts
+six
+setuptools<81
 huggingface_hub
 streamlit
