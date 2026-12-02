@@ -8,3 +8,4 @@ six
 setuptools<81
 huggingface_hub
 streamlit
+imageio-ffmpeg
